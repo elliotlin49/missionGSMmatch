@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MissionMatch 登入</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <section class="login-panel">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <strong>MissionMatch</strong>
+            <small>登入驗證</small>
+          </div>
+        </div>
+        <div data-language-switch></div>
+
+        <div>
+          <p class="eyebrow">權限入口</p>
+          <h1>請先登入</h1>
+          <p class="muted">系統會依帳號角色導向公開平台或獨立管理後台。</p>
+        </div>
+
+        <form class="login-form" id="login-form">
+          <label>
+            帳號
+            <input name="username" autocomplete="username" placeholder="例如：admin" required />
+          </label>
+          <label>
+            密碼
+            <input name="password" type="password" autocomplete="current-password" value="demo123" required />
+          </label>
+          <label class="mfa-field hidden-for-role" id="mfa-field">
+            MFA 驗證碼
+            <input name="mfaCode" inputmode="numeric" autocomplete="one-time-code" placeholder="測試碼：123456" />
+          </label>
+          <p class="login-error" id="login-error" role="alert"></p>
+          <button class="primary-action" type="submit">登入</button>
+        </form>
+
+        <div class="demo-accounts">
+          <strong>測試帳號</strong>
+          <button type="button" data-demo-user="missionary">宣教士 missionary</button>
+          <button type="button" data-demo-user="organization">差傳組織 organization</button>
+          <button type="button" data-demo-user="admin">超級管理者 admin</button>
+          <button type="button" data-demo-user="ops">營運管理者 ops</button>
+          <button type="button" data-demo-user="reviewer">審核管理者 reviewer</button>
+          <button type="button" data-demo-user="fieldadmin">工場管理者 fieldadmin</button>
+          <span class="muted">管理者帳號 MFA 測試碼：123456</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="i18n.js"></script>
+    <script src="session.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>

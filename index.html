@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>宣教事工配對平台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="主要導覽">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <strong>MissionMatch</strong>
+            <small>事工配對平台</small>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-section="dashboard" type="button">
+            <span class="nav-icon">⌂</span>
+            總覽
+          </button>
+          <button class="nav-item" data-section="profile" type="button">
+            <span class="nav-icon">◌</span>
+            宣教士資料
+          </button>
+          <button class="nav-item" data-section="fields" type="button">
+            <span class="nav-icon">⌕</span>
+            工場查詢
+          </button>
+          <button class="nav-item" data-section="org" type="button">
+            <span class="nav-icon">▣</span>
+            組織維護
+          </button>
+          <button class="nav-item" data-section="notifications" type="button">
+            <span class="nav-icon">!</span>
+            匹配通知
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span>配對依據</span>
+          <p>事工能力、語言、地區偏好、可出發時間與工場迫切度。</p>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">平台原型</p>
+            <h1>宣教士與差傳組織的事工配對中心</h1>
+          </div>
+          <div class="topbar-actions">
+            <div data-language-switch></div>
+            <div class="role-switch" aria-label="角色切換">
+              <button class="role-button active" data-role="missionary" type="button">宣教士</button>
+              <button class="role-button" data-role="organization" type="button">差傳組織</button>
+            </div>
+            <div class="auth-menu" data-auth-menu></div>
+          </div>
+        </header>
+
+        <section class="hero-band">
+          <div class="hero-copy">
+            <p class="eyebrow">下一步建議</p>
+            <h2 id="next-action-title">更新你的事工能力，取得更精準的工場推薦。</h2>
+            <p id="next-action-text">系統目前已找到 3 個高匹配工場，其中 2 個需要教育訓練與門徒陪伴。</p>
+          </div>
+          <div class="map-card" aria-label="宣教工場視覺摘要">
+            <svg viewBox="0 0 420 210" role="img" aria-labelledby="map-title">
+              <title id="map-title">工場分布示意圖</title>
+              <path d="M44 109C71 53 137 35 190 62c33 17 55 2 85-12 44-20 98 5 111 49 17 56-24 101-78 93-38-6-61-31-94-14-49 26-110 2-143-24-22-18-39-18-27-45Z" />
+              <circle cx="125" cy="79" r="8" />
+              <circle cx="232" cy="105" r="8" />
+              <circle cx="312" cy="143" r="8" />
+              <circle cx="168" cy="151" r="8" />
+              <line x1="125" y1="79" x2="232" y2="105" />
+              <line x1="232" y1="105" x2="312" y2="143" />
+              <line x1="232" y1="105" x2="168" y2="151" />
+            </svg>
+            <div class="map-stats">
+              <span><strong id="field-count">6</strong> 工場</span>
+              <span><strong id="high-match-count">3</strong> 高匹配</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-grid section-panel active" id="dashboard">
+          <article class="summary-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">我的匹配摘要</p>
+              <h2>目前最適合聯絡的工場</h2>
+            </div>
+            <div id="top-matches" class="match-list"></div>
+          </article>
+
+          <article class="summary-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">通知中心</p>
+              <h2>系統自動提醒</h2>
+            </div>
+            <div id="dashboard-notices" class="notice-list"></div>
+          </article>
+        </section>
+
+        <section class="section-panel" id="profile">
+          <div class="panel-heading">
+            <p class="eyebrow">宣教士上傳資料</p>
+            <h2>更新主要可負擔的事工與差派條件</h2>
+          </div>
+
+          <form class="form-layout" id="missionary-form">
+            <label>
+              姓名
+              <input name="name" value="林恩典" />
+            </label>
+            <label>
+              所屬教會
+              <input name="church" value="台北恩光教會" />
+            </label>
+            <label>
+              可出發時間
+              <select name="availability">
+                <option>3 個月內</option>
+                <option selected>6 個月內</option>
+                <option>一年內</option>
+                <option>尚未確定</option>
+              </select>
+            </label>
+            <label>
+              地區偏好
+              <select name="region">
+                <option selected>東南亞</option>
+                <option>東亞</option>
+                <option>中東</option>
+                <option>歐洲</option>
+                <option>不限</option>
+              </select>
+            </label>
+            <label class="wide">
+              語言能力
+              <input name="languages" value="華語, 英語, 印尼語" />
+            </label>
+            <fieldset class="wide">
+              <legend>主要可以負擔的事工</legend>
+              <div class="chip-grid" id="ministry-options"></div>
+            </fieldset>
+            <label class="wide">
+              服事經驗摘要
+              <textarea name="bio">曾參與跨文化門訓、兒少教育、短宣隊培訓與社區陪伴。期待進入需要長期栽培的團隊。</textarea>
+            </label>
+            <button class="primary-action" type="submit">儲存並重新配對</button>
+          </form>
+        </section>
+
+        <section class="section-panel" id="fields">
+          <div class="panel-heading">
+            <p class="eyebrow">宣教工場資訊</p>
+            <h2>查詢需求、匹配度與聯絡方式</h2>
+          </div>
+
+          <div class="toolbar">
+            <label>
+              地區
+              <select id="region-filter">
+                <option value="all">全部</option>
+              </select>
+            </label>
+            <label>
+              需求事工
+              <select id="ministry-filter">
+                <option value="all">全部</option>
+              </select>
+            </label>
+            <label class="search-box">
+              關鍵字
+              <input id="keyword-filter" placeholder="輸入國家、城市或工場名稱" />
+            </label>
+          </div>
+
+          <div id="field-list" class="field-list"></div>
+        </section>
+
+        <section class="section-panel" id="org">
+          <div class="panel-heading">
+            <p class="eyebrow">差傳組織維護</p>
+            <h2>新增宣教工場與需求事工</h2>
+          </div>
+
+          <form class="form-layout" id="field-form">
+            <label>
+              工場名稱
+              <input name="name" placeholder="例：河口城市青年中心" required />
+            </label>
+            <label>
+              地區
+              <select name="region">
+                <option>東南亞</option>
+                <option>東亞</option>
+                <option>中東</option>
+                <option>歐洲</option>
+              </select>
+            </label>
+            <label>
+              國家 / 城市
+              <input name="location" placeholder="例：越南 胡志明市" required />
+            </label>
+            <label>
+              迫切度
+              <select name="urgency">
+                <option value="5">非常迫切</option>
+                <option value="4">高</option>
+                <option value="3">中</option>
+                <option value="2">低</option>
+              </select>
+            </label>
+            <label class="wide">
+              需求事工
+              <input name="needs" placeholder="例：教育訓練, 門徒陪伴, 社區關懷" required />
+            </label>
+            <label class="wide">
+              基本資訊
+              <textarea name="description" placeholder="描述工場現況、團隊配置、期待宣教士承擔的角色。" required></textarea>
+            </label>
+            <label class="wide">
+              聯絡方式
+              <input name="contact" placeholder="例：field-team@example.org" required />
+            </label>
+            <button class="primary-action" type="submit">新增工場並通知合適宣教士</button>
+          </form>
+        </section>
+
+        <section class="section-panel" id="notifications">
+          <div class="panel-heading">
+            <p class="eyebrow">自動配對通知</p>
+            <h2>宣教士可查看後自行聯絡工場</h2>
+          </div>
+          <div id="notification-list" class="notification-list"></div>
+        </section>
+
+      </section>
+    </main>
+
+    <template id="match-template">
+      <article class="match-card">
+        <div>
+          <p class="eyebrow match-region"></p>
+          <h3></h3>
+          <p class="muted match-description"></p>
+        </div>
+        <div class="score-pill"></div>
+      </article>
+    </template>
+
+    <script src="i18n.js"></script>
+    <script src="session.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

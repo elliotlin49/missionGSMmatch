@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MissionMatch 平台管理後台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="後台導覽">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <strong>MissionMatch</strong>
+            <small>平台管理後台</small>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button">
+            <span class="nav-icon">⚙</span>
+            全站管理
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span id="permission-title">管理者權限</span>
+          <p id="permission-text">可管理所有管理者、宣教士、組織、工場、分類與通知紀錄。</p>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">獨立管理入口</p>
+            <h1>平台管理後台</h1>
+          </div>
+          <div class="topbar-actions">
+            <div data-language-switch></div>
+            <div class="auth-menu" data-auth-menu></div>
+            <a class="admin-public-link" href="index.html">返回公開網站</a>
+          </div>
+        </header>
+
+        <section class="hero-band">
+          <div class="hero-copy">
+            <p class="eyebrow">管理範圍</p>
+            <h2>管理全站資料、系統角色、審核狀態與操作紀錄。</h2>
+            <p>此頁為獨立後台路徑，公開網站不顯示管理入口。正式部署時應加上登入、權限驗證與後端 API。</p>
+          </div>
+          <div class="map-card" aria-label="後台管理摘要">
+            <div class="admin-stats compact" id="admin-hero-stats"></div>
+          </div>
+        </section>
+
+        <section class="section-panel active" id="admin">
+          <div class="panel-heading admin-heading">
+            <div>
+              <p class="eyebrow">平台管理後台</p>
+              <h2>多管理者角色與全站資料維護</h2>
+            </div>
+            <label class="admin-role-picker">
+              目前權限
+              <select id="admin-role-select" disabled></select>
+            </label>
+          </div>
+
+          <div class="admin-stats" id="admin-stats"></div>
+
+          <div class="admin-tabs" role="tablist" aria-label="管理資料類型">
+            <button class="admin-tab active" data-admin-tab="admins" type="button">管理者</button>
+            <button class="admin-tab" data-admin-tab="missionaries" type="button">宣教士</button>
+            <button class="admin-tab" data-admin-tab="organizations" type="button">差傳組織</button>
+            <button class="admin-tab" data-admin-tab="fields" type="button">工場</button>
+            <button class="admin-tab" data-admin-tab="ministries" type="button">事工分類</button>
+            <button class="admin-tab" data-admin-tab="audit" type="button">操作紀錄</button>
+          </div>
+
+          <div class="admin-table-wrap">
+            <div id="admin-table"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="i18n.js"></script>
+    <script src="session.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
